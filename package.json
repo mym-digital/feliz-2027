@@ -1,0 +1,10 @@
+{
+  "name": "tarjeta-ano-nuevo-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "construir": "node scripts/construir.mjs"
+  },
+  "engines": { "node": ">=20.12" },
+  "dependencies": { "@napi-rs/canvas": "1.2.1" }
+}
