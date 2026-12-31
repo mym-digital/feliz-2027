@@ -54,7 +54,22 @@ export const comunidades = [
   { enlace: 'el-cipres',          nombre: 'El Ciprés' },
   { enlace: 'galeria-lagomarsino', nombre: 'Galería Lagomarsino' },
   { enlace: 'mar-poniente',       nombre: 'Mar Poniente' },
-  { enlace: 'marina-del-sol',     nombre: 'Marina del Sol' },
+  /* Esta tarjeta se compartió en el canal de la comunidad: saluda a las familias. */
+  {
+    enlace: 'marina-del-sol',
+    nombre: 'Marina del Sol',
+    destinatario: 'Para todas las familias',
+    descripcion: 'Un saludo especial de MyM Administradores para todas las familias de la {comunidad}.',
+    invitacion: 'Tenemos un mensaje especial para ti y tu familia.',
+    encabezado: '',
+    mensaje: [
+      'Al despedir un año lleno de experiencias, aprendizajes y momentos compartidos, queremos expresar nuestros más sinceros deseos de felicidad y bienestar para cada una de las familias que forman parte de nuestra comunidad.',
+      'Que este nuevo año llegue a sus hogares cargado de salud, amor, esperanza y nuevas oportunidades. Que cada propósito encuentre su camino y que nunca falten motivos para sonreír y compartir con quienes más queremos.',
+      'Deseamos que durante este 2027 continuemos construyendo juntos una comunidad donde prevalezcan el respeto, la empatía, la solidaridad y la buena convivencia.',
+    ],
+    cierre: '¡Que este nuevo año esté lleno de hermosos momentos y nuevas alegrías para todos!',
+  },
+  /* Y esta es la del Comité del mismo edificio. */
   { enlace: 'comite-marina-del-sol', nombre: 'Marina del Sol' },
   { enlace: 'nativo-la-foresta',  nombre: 'Nativo La Foresta' },
   { enlace: 'rapanui',            nombre: 'Rapanui' },

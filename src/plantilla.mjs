@@ -114,7 +114,7 @@ ${c.url.startsWith('http') ? `<link rel="canonical" href="${esc(c.url)}">\n` : '
 </div>
 
 <main>
-  <section class="escena" id="e-sobre" aria-label="Una sorpresa para el ${esc(c.destinatario)}">
+  <section class="escena" id="e-sobre" aria-label="${esc(c.invitacion)}">
     <div class="sobre" id="sobre" aria-hidden="true">
       <div class="luz"></div>
       <svg class="s-dorso" viewBox="0 0 440 300"><rect x=".8" y=".8" width="438.400" height="298.400" rx="5"/></svg>
@@ -145,7 +145,7 @@ ${c.url.startsWith('http') ? `<link rel="canonical" href="${esc(c.url)}">\n` : '
     <section class="carta" id="carta">
       <h1 class="rev" tabindex="-1" id="titulo">${esc(c.titulo)}</h1>
       <div class="rev adorno">${astro}</div>
-      <div class="rev destino"><p>${esc(c.lineaComunidad)}</p><p class="encabezado">${esc(c.encabezado)}</p></div>
+      <div class="rev destino"><p>${esc(c.lineaComunidad)}</p>${c.encabezado ? `<p class="encabezado">${esc(c.encabezado)}</p>` : ''}</div>
       ${c.mensaje.map((p) => `<p class="rev">${esc(p)}</p>`).join('\n      ')}
       <p class="rev cierre">${esc(c.cierre)}</p>
     </section>
