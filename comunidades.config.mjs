@@ -9,12 +9,12 @@
 
    Y puede llevar, si lo necesitas, datos opcionales que reemplazan
    a los textos generales SOLO en esa comunidad:
-     comunidad : línea completa de la firma
+     comunidad : nombre completo del destinatario
                  (por defecto: "Comunidad Edificio" + nombre)
      logo      : nombre de un archivo guardado en la carpeta "logos" (créala si no existe)
      mensaje   : lista de párrafos propia
      cierre    : frase final propia
-     firma     : { despedida, primero, segundo }
+     firma     : { despedida, remitente }
    ════════════════════════════════════════════════════════════════════ */
 
 /* Dirección donde se publicará, SIN barra al final.
@@ -23,22 +23,25 @@
    Ejemplo: 'https://saludos.ejemplo.cl'                           */
 export const sitio = '';
 
-/* Textos generales: valen para todas las comunidades. */
+/* Textos generales: valen para todas las tarjetas.
+   {comunidad} se reemplaza por el nombre completo de cada una. */
 export const general = {
   titulo: '¡Feliz Año Nuevo 2027!',
+  destinatario: 'Comité de Administración',
   descripcion:
-    'Un saludo especial del Comité de Administración y la Administración para todas las familias de nuestra comunidad.',
-  invitacion: 'Tenemos un mensaje especial para ti y tu familia.',
+    'Un saludo especial de MyM Administradores para el Comité de Administración de la {comunidad}.',
+  invitacion: 'Tenemos un mensaje especial para el Comité de Administración.',
+  encabezado: 'Estimado Comité de Administración:',
   mensaje: [
-    'Al despedir un año lleno de experiencias, aprendizajes y momentos compartidos, queremos expresar nuestros más sinceros deseos de felicidad y bienestar para cada una de las familias que forman parte de nuestra comunidad.',
-    'Que este nuevo año llegue a sus hogares cargado de salud, amor, esperanza y nuevas oportunidades. Que cada propósito encuentre su camino y que nunca falten motivos para sonreír y compartir con quienes más queremos.',
-    'Deseamos que durante este 2027 continuemos construyendo juntos una comunidad donde prevalezcan el respeto, la empatía, la solidaridad y la buena convivencia.',
+    'Al finalizar este año, queremos expresar nuestro más sincero agradecimiento por la confianza depositada en nuestro equipo y por el compromiso, la dedicación y el trabajo conjunto que hemos compartido durante este período.',
+    'Sabemos que velar por el bienestar de una comunidad implica tiempo, responsabilidad y vocación de servicio. Por ello, valoramos profundamente el esfuerzo de cada uno de ustedes y la oportunidad de acompañarlos en esta importante labor.',
+    'Que este 2027 llegue cargado de salud, felicidad, prosperidad y nuevas oportunidades, tanto en lo personal como en lo familiar.',
+    'Esperamos continuar fortaleciendo nuestro trabajo en conjunto, afrontando nuevos desafíos y construyendo una gestión basada en la confianza, el compromiso y la colaboración.',
   ],
-  cierre: '¡Que este nuevo año esté lleno de hermosos momentos y nuevas alegrías para todos!',
+  cierre: '¡Les deseamos un maravilloso y próspero Año Nuevo!',
   firma: {
     despedida: 'Con especial cariño y nuestros mejores deseos,',
-    primero: 'Comité de Administración',
-    segundo: 'Administración',
+    remitente: 'MyM Administradores',
   },
   prefijoComunidad: 'Comunidad Edificio',
 };

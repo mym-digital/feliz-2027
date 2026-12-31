@@ -47,12 +47,13 @@ for (const c of comunidades) {
       logo = `../logos/${encodeURIComponent(path.basename(c.logo))}`;
     } else { console.warn(`  Aviso: no existe logos/${c.logo}; "${c.nombre}" se publica sin logotipo.`); rutaLogo = ''; }
   }
-  const jpg = await portada({ ...c, rutaLogo });
+  const lineaComunidad = c.comunidad ?? `${general.prefijoComunidad} ${c.nombre}`;
+  const jpg = await portada({ ...c, destinatario: c.destinatario ?? general.destinatario, rutaLogo });
   const nombreJpg = `${c.enlace}-${createHash('sha256').update(jpg).digest('hex').slice(0, 8)}.jpg`;
   await writeFile(path.join(SAL, 'portadas', nombreJpg), jpg);
   const datos = {
     ...general, ...c, firma: { ...general.firma, ...c.firma }, logo, csp,
-    lineaComunidad: c.comunidad ?? `${general.prefijoComunidad} ${c.nombre}`,
+    lineaComunidad, descripcion: (c.descripcion ?? general.descripcion).replaceAll('{comunidad}', lineaComunidad),
     tituloPagina: `${general.titulo} | ${c.nombre}`,
     url: `${base || '..'}/${c.enlace}/`, portada: `${base || '..'}/portadas/${nombreJpg}`, recursos: `../recursos/${v}`,
   };

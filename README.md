@@ -1,6 +1,6 @@
 # Tarjeta virtual · Feliz Año Nuevo 2027
 
-Una sola plantilla, un enlace propio por comunidad. Sitio estático: sin base de datos, sin registro, sin cookies ni rastreadores.
+Saludo de MyM Administradores al Comité de Administración de cada edificio. Una sola plantilla, un enlace propio por comunidad. Sitio estático: sin base de datos, sin registro, sin cookies ni rastreadores.
 
 ## Personalizar
 
@@ -14,11 +14,11 @@ Todo se edita en **`comunidades.config.mjs`**.
 {
   enlace: 'adagio',
   nombre: 'Adagio',
-  comunidad: 'Comunidad Adagio',           // línea completa de la firma
+  comunidad: 'Comunidad Adagio',           // nombre completo del destinatario
   logo: 'adagio.png',                      // archivo guardado en /logos
   mensaje: ['Primer párrafo…', 'Segundo párrafo…'],
   cierre: 'Frase final…',
-  firma: { segundo: 'Administración Pérez y Cía.' },
+  firma: { despedida: 'Con afecto,' },
 },
 ```
 
@@ -33,7 +33,7 @@ Sin `logo`, la tarjeta muestra una estrella dorada en su lugar. Si algo queda ma
 
 Desde entonces, cada cambio que guardes en `comunidades.config.mjs`, incluso desde la web de GitHub, se publica solo.
 
-## Antes de enviar a los residentes
+## Antes de enviar a los comités
 
 1. Envíate el enlace por WhatsApp y espera a que aparezca la portada antes de pulsar enviar.
 2. Ábrelo desde el chat en un iPhone y en un Android.
@@ -43,7 +43,7 @@ WhatsApp recuerda por un tiempo la primera portada que vio de cada enlace. Si ca
 
 ## Privacidad
 
-Las tarjetas piden a los buscadores que no las indexen (`noindex`), pero **no son privadas**: cualquiera con el enlace puede abrirlas, y este repositorio es público. No agregues teléfonos, correos, nombres de residentes ni documentos internos.
+Las tarjetas piden a los buscadores que no las indexen (`noindex`), pero **no son privadas**: cualquiera con el enlace puede abrirlas, y este repositorio es público. No agregues teléfonos, correos, nombres de personas ni documentos internos.
 
 ## Qué hay en cada carpeta
 

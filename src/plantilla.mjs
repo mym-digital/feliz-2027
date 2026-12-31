@@ -84,7 +84,7 @@ export function pagina(c) {
 <meta name="format-detection" content="telephone=no,date=no,address=no">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
-<meta property="og:site_name" content="${esc(c.lineaComunidad)}">
+<meta property="og:site_name" content="${esc(c.firma.remitente)}">
 <meta property="og:title" content="${T}">
 <meta property="og:description" content="${D}">
 <meta property="og:url" content="${esc(c.url)}">
@@ -92,7 +92,7 @@ export function pagina(c) {
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(c.titulo)} ${esc(c.lineaComunidad)}, en letras doradas sobre un cielo con fuegos artificiales">
+<meta property="og:image:alt" content="${esc(c.titulo)} ${esc(c.destinatario)}, ${esc(c.lineaComunidad)}, en letras doradas sobre un cielo con fuegos artificiales">
 <meta name="twitter:card" content="summary_large_image">
 ${c.url.startsWith('http') ? `<link rel="canonical" href="${esc(c.url)}">\n` : ''}<link rel="icon" href="${a}/icono.svg" type="image/svg+xml">
 <link rel="preload" href="${a}/fuentes/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -114,12 +114,12 @@ ${c.url.startsWith('http') ? `<link rel="canonical" href="${esc(c.url)}">\n` : '
 </div>
 
 <main>
-  <section class="escena" id="e-sobre" aria-label="Una sorpresa para nuestra comunidad">
+  <section class="escena" id="e-sobre" aria-label="Una sorpresa para el ${esc(c.destinatario)}">
     <div class="sobre" id="sobre" aria-hidden="true">
       <div class="luz"></div>
       <svg class="s-dorso" viewBox="0 0 440 300"><rect x=".8" y=".8" width="438.400" height="298.400" rx="5"/></svg>
       <svg class="s-solapa-abierta" viewBox="0 0 440 180"><path d="M1 180L208 7q12-9 24 0L439 180z"/><path class="forro" d="M34 180L211 31q9-7 18 0L406 180z"/><path class="rayos" d="${[...Array(17)].map((_, i) => { const t = (i + 1) * Math.PI / 18; return `M${(220 - 34 * Math.cos(t)).toFixed(1)} ${(180 - 34 * Math.sin(t)).toFixed(1)}L${(220 - (i % 2 ? 72 : 96) * Math.cos(t)).toFixed(1)} ${(180 - (i % 2 ? 72 : 96) * Math.sin(t)).toFixed(1)}`; }).join('')}"/></svg>
-      <div class="s-carta"><div><p>Para las familias de la</p><strong>${esc(c.lineaComunidad)}</strong></div></div>
+      <div class="s-carta"><div><p>${esc(c.destinatario)}</p><strong>${esc(c.lineaComunidad)}</strong></div></div>
       <svg class="s-frente" viewBox="0 0 440 300"><path class="lado" d="M1 6L212 163q8 6 16 0L439 6V294q0 5-5 5H6q-5 0-5-5z"/><path class="pliegue" d="M3 297L203 150M437 297L237 150"/></svg>
       <svg class="s-solapa" viewBox="0 0 440 190"><path d="M1 1H439L232 178q-12 10-24 0z"/><path class="hilo" d="M24 9H416L229 167q-9 7-18 0z"/></svg>
       <span class="s-lugar" id="lugar-sello"></span>
@@ -145,13 +145,14 @@ ${c.url.startsWith('http') ? `<link rel="canonical" href="${esc(c.url)}">\n` : '
     <section class="carta" id="carta">
       <h1 class="rev" tabindex="-1" id="titulo">${esc(c.titulo)}</h1>
       <div class="rev adorno">${astro}</div>
+      <div class="rev destino"><p>${esc(c.lineaComunidad)}</p><p class="encabezado">${esc(c.encabezado)}</p></div>
       ${c.mensaje.map((p) => `<p class="rev">${esc(p)}</p>`).join('\n      ')}
       <p class="rev cierre">${esc(c.cierre)}</p>
     </section>
     <footer class="firma" id="firma">
       <p class="rev despedida">${esc(c.firma.despedida)}</p>
-      <div class="rev firmantes"><p>${esc(c.firma.primero)}</p><p class="y">y</p><p>${esc(c.firma.segundo)}</p></div>
-      <div class="rev casa">${c.logo ? `<img src="${esc(c.logo)}" alt="" id="logo">` : astro}<p>${esc(c.lineaComunidad)}</p></div>
+      <div class="rev firmantes"><p>${esc(c.firma.remitente)}</p></div>
+      <div class="rev casa">${c.logo ? `<img src="${esc(c.logo)}" alt="" id="logo">` : astro}</div>
       <nav class="rev acciones" aria-label="Opciones de la tarjeta">
         <a class="accion" id="b-whatsapp" href="https://wa.me/?text=${encodeURIComponent(`${c.tituloPagina}\n${c.url}`)}" target="_blank" rel="noopener noreferrer">${icono.whats}<span>Compartir por WhatsApp</span></a>
         <button type="button" class="accion" id="b-copiar">${icono.enlace}<span>Copiar enlace</span></button>
@@ -169,5 +170,5 @@ ${c.url.startsWith('http') ? `<link rel="canonical" href="${esc(c.url)}">\n` : '
 
 export const pagina404 = (recursos, csp) => `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${esc(csp)}"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive, noimageindex"><title>Feliz Año Nuevo 2027</title><link rel="stylesheet" href="${recursos}/tarjeta.css"></head>
-<body class="perdida"><main>${astro}<h1>¡Feliz Año Nuevo!</h1><p>Esta dirección no corresponde a ninguna tarjeta. Abre el enlace completo que recibiste de tu comunidad.</p></main></body></html>
+<body class="perdida"><main>${astro}<h1>¡Feliz Año Nuevo!</h1><p>Esta dirección no corresponde a ninguna tarjeta. Abre el enlace completo que recibiste de MyM Administradores.</p></main></body></html>
 `;
