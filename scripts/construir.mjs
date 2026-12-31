@@ -53,7 +53,7 @@ for (const c of comunidades) {
   await writeFile(path.join(SAL, 'portadas', nombreJpg), jpg);
   const datos = {
     ...general, ...c, firma: { ...general.firma, ...c.firma }, logo, csp,
-    lineaComunidad, descripcion: (c.descripcion ?? general.descripcion).replaceAll('{comunidad}', lineaComunidad),
+    rotulo: c.rotulo ?? c.nombre, lineaComunidad, descripcion: (c.descripcion ?? general.descripcion).replaceAll('{comunidad}', lineaComunidad),
     tituloPagina: `${general.titulo} | ${c.nombre}`,
     url: `${base || '..'}/${c.enlace}/`, portada: `${base || '..'}/portadas/${nombreJpg}`, recursos: `../recursos/${v}`,
   };

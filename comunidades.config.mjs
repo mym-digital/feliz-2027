@@ -9,7 +9,8 @@
 
    Y puede llevar, si lo necesitas, datos opcionales que reemplazan
    a los textos generales SOLO en esa comunidad:
-     comunidad : nombre completo del destinatario
+     rotulo    : texto del sobre y del encabezado (por defecto, el nombre)
+     comunidad : nombre completo para la descripción de WhatsApp
                  (por defecto: "Comunidad Edificio" + nombre)
      logo      : nombre de un archivo guardado en la carpeta "logos" (créala si no existe)
      mensaje   : lista de párrafos propia
@@ -59,6 +60,7 @@ export const comunidades = [
     enlace: 'marina-del-sol',
     nombre: 'Marina del Sol',
     destinatario: 'Para todas las familias',
+    rotulo: 'Comunidad Edificio Marina del Sol',
     descripcion: 'Un saludo especial de MyM Administradores para todas las familias de la {comunidad}.',
     invitacion: 'Tenemos un mensaje especial para ti y tu familia.',
     encabezado: '',

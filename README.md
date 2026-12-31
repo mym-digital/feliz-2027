@@ -14,7 +14,7 @@ Todo se edita en **`comunidades.config.mjs`**.
 {
   enlace: 'adagio',
   nombre: 'Adagio',
-  comunidad: 'Comunidad Adagio',           // nombre completo del destinatario
+  comunidad: 'Comunidad Adagio',           // nombre en la descripción de WhatsApp
   logo: 'adagio.png',                      // archivo guardado en /logos
   mensaje: ['Primer párrafo…', 'Segundo párrafo…'],
   cierre: 'Frase final…',

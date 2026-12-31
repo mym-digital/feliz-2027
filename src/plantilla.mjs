@@ -119,7 +119,7 @@ ${c.url.startsWith('http') ? `<link rel="canonical" href="${esc(c.url)}">\n` : '
       <div class="luz"></div>
       <svg class="s-dorso" viewBox="0 0 440 300"><rect x=".8" y=".8" width="438.400" height="298.400" rx="5"/></svg>
       <svg class="s-solapa-abierta" viewBox="0 0 440 180"><path d="M1 180L208 7q12-9 24 0L439 180z"/><path class="forro" d="M34 180L211 31q9-7 18 0L406 180z"/><path class="rayos" d="${[...Array(17)].map((_, i) => { const t = (i + 1) * Math.PI / 18; return `M${(220 - 34 * Math.cos(t)).toFixed(1)} ${(180 - 34 * Math.sin(t)).toFixed(1)}L${(220 - (i % 2 ? 72 : 96) * Math.cos(t)).toFixed(1)} ${(180 - (i % 2 ? 72 : 96) * Math.sin(t)).toFixed(1)}`; }).join('')}"/></svg>
-      <div class="s-carta"><div><p>${esc(c.destinatario)}</p><strong>${esc(c.lineaComunidad)}</strong></div></div>
+      <div class="s-carta"><div><p>${esc(c.destinatario)}</p><strong>${esc(c.rotulo)}</strong></div></div>
       <svg class="s-frente" viewBox="0 0 440 300"><path class="lado" d="M1 6L212 163q8 6 16 0L439 6V294q0 5-5 5H6q-5 0-5-5z"/><path class="pliegue" d="M3 297L203 150M437 297L237 150"/></svg>
       <svg class="s-solapa" viewBox="0 0 440 190"><path d="M1 1H439L232 178q-12 10-24 0z"/><path class="hilo" d="M24 9H416L229 167q-9 7-18 0z"/></svg>
       <span class="s-lugar" id="lugar-sello"></span>
@@ -145,7 +145,7 @@ ${c.url.startsWith('http') ? `<link rel="canonical" href="${esc(c.url)}">\n` : '
     <section class="carta" id="carta">
       <h1 class="rev" tabindex="-1" id="titulo">${esc(c.titulo)}</h1>
       <div class="rev adorno">${astro}</div>
-      <div class="rev destino"><p>${esc(c.lineaComunidad)}</p>${c.encabezado ? `<p class="encabezado">${esc(c.encabezado)}</p>` : ''}</div>
+      <div class="rev destino"><p>${esc(c.rotulo)}</p>${c.encabezado ? `<p class="encabezado">${esc(c.encabezado)}</p>` : ''}</div>
       ${c.mensaje.map((p) => `<p class="rev">${esc(p)}</p>`).join('\n      ')}
       <p class="rev cierre">${esc(c.cierre)}</p>
     </section>
