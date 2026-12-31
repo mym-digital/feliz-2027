@@ -55,6 +55,7 @@ export const comunidades = [
   { enlace: 'galeria-lagomarsino', nombre: 'Galería Lagomarsino' },
   { enlace: 'mar-poniente',       nombre: 'Mar Poniente' },
   { enlace: 'marina-del-sol',     nombre: 'Marina del Sol' },
+  { enlace: 'comite-marina-del-sol', nombre: 'Marina del Sol' },
   { enlace: 'nativo-la-foresta',  nombre: 'Nativo La Foresta' },
   { enlace: 'rapanui',            nombre: 'Rapanui' },
   { enlace: 'reina-victoria',     nombre: 'Reina Victoria' },
