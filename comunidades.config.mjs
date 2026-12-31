@@ -54,6 +54,12 @@ export const comunidades = [
   { enlace: 'costa-brava-360',    nombre: 'Costa Brava 360' },
   { enlace: 'el-cipres',          nombre: 'El Ciprés' },
   { enlace: 'galeria-lagomarsino', nombre: 'Galería Lagomarsino' },
+  {
+    enlace: 'maderos-de-abedules',
+    nombre: 'Condominio Maderos de Abedules',
+    comunidad: 'Condominio Maderos de Abedules',
+    descripcion: 'Un saludo especial de MyM Administradores para el Comité de Administración del {comunidad}.',
+  },
   { enlace: 'mar-poniente',       nombre: 'Mar Poniente' },
   /* Esta tarjeta se compartió en el canal de la comunidad: saluda a las familias. */
   {
